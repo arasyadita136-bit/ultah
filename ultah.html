@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday 🎉</title>
+
+<style>
+body {
+    margin: 0;
+    overflow: hidden;
+    text-align: center;
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+}
+
+/* TEXT */
+h1 {
+    margin-top: 40px;
+    font-size: 45px;
+    color: white;
+    animation: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px white; }
+    to { text-shadow: 0 0 30px yellow; }
+}
+
+/* SUB TEXT */
+p {
+    color: white;
+    font-size: 20px;
+}
+
+/* BALON */
+.balloon {
+    width: 50px;
+    height: 70px;
+    border-radius: 50%;
+    position: absolute;
+    bottom: -100px;
+    animation: naik 6s linear infinite;
+}
+
+@keyframes naik {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-100vh); }
+}
+
+/* HEART */
+.heart {
+    position: absolute;
+    color: pink;
+    font-size: 20px;
+    animation: float 5s linear infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(0); opacity:1; }
+    100% { transform: translateY(-100vh); opacity:0; }
+}
+
+/* CAKE */
+.cake {
+    font-size: 80px;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎉 Happy Birthday Kak Putra 🎂</h1>
+<p>Semoga panjang umur, sehat selalu, dan semua keinginan tercapai 💖</p>
+
+<div class="cake">🎂</div>
+
+<!-- MUSIK -->
+<audio autoplay loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-happyrock.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+/* BALON */
+function buatBalon() {
+    const balon = document.createElement("div");
+    balon.classList.add("balloon");
+
+    balon.style.left = Math.random() * window.innerWidth + "px";
+    balon.style.background = `hsl(${Math.random()*360},100%,60%)`;
+
+    document.body.appendChild(balon);
+
+    setTimeout(() => {
+        balon.remove();
+    }, 6000);
+}
+setInterval(buatBalon, 400);
+
+/* HEART */
+function buatLove() {
+    const love = document.createElement("div");
+    love.classList.add("heart");
+    love.innerHTML = "💖";
+
+    love.style.left = Math.random() * window.innerWidth + "px";
+
+    document.body.appendChild(love);
+
+    setTimeout(() => {
+        love.remove();
+    }, 5000);
+}
+setInterval(buatLove, 300);
+
+/* TEKS BERUBAH */
+const teks = [
+    "🎉 Happy Birthday Kak Putra 🎂",
+    "Semoga bahagia selalu 💖",
+    "Panjang umur & sehat selalu 🥳",
+    "Aku sayang kakak😆💞"
+];
+
+let i = 0;
+setInterval(() => {
+    document.querySelector("h1").innerText = teks[i];
+    i = (i + 1) % teks.length;
+}, 3000);
+
+</script>
+
+</body>
+</html>%%
